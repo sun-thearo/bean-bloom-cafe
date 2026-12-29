@@ -26,7 +26,7 @@
     async function loadOrders(){
       status.textContent='កំពុងទាញទិន្នន័យ...';
       try{
-        const response=await fetch('/api/orders?token=__ADMIN_TOKEN__',{cache:'no-store'});
+        const response=await fetch(new URL('/api/orders?token=__ADMIN_TOKEN__',window.location.origin),{cache:'no-store'});
         if(!response.ok) throw new Error('Unauthorized');
         const data=(await response.json()).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
         document.querySelector('#total').textContent=data.length;
