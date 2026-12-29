@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import base64
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +13,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).parent.resolve()
 ORDERS_FILE = ROOT / "orders.json"
 PORT = int(os.environ.get("PORT", "3000"))
+ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 
 
 def read_orders() -> list[dict]:
@@ -30,13 +33,41 @@ def send_json(handler: SimpleHTTPRequestHandler, status: int, payload: object) -
     handler.wfile.write(content)
 
 
+def is_admin_request(handler: SimpleHTTPRequestHandler) -> bool:
+    if not ADMIN_PASSWORD:
+        return False
+    header = handler.headers.get("Authorization", "")
+    if not header.startswith("Basic "):
+        return False
+    try:
+        decoded = base64.b64decode(header[6:]).decode("utf-8")
+        username, password = decoded.split(":", 1)
+    except (ValueError, UnicodeDecodeError, base64.binascii.Error):
+        return False
+    return secrets.compare_digest(username, ADMIN_USER) and secrets.compare_digest(password, ADMIN_PASSWORD)
+
+
+def require_admin(handler: SimpleHTTPRequestHandler) -> bool:
+    if is_admin_request(handler):
+        return True
+    handler.send_response(401)
+    handler.send_header("WWW-Authenticate", 'Basic realm="Bean & Bloom Admin"')
+    handler.send_header("Content-Length", "0")
+    handler.end_headers()
+    return False
+
+
 class CafeHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def do_GET(self) -> None:
         route = urlsplit(self.path).path
+        if route == "/admin.html" and not require_admin(self):
+            return
         if route == "/api/orders":
+            if not require_admin(self):
+                return
             send_json(self, 200, read_orders())
             return
         super().do_GET()

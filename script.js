@@ -1,6 +1,22 @@
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav-links');
 const qrModal = document.querySelector('#qrModal');
+const additionalMenu = [
+  { name: 'Chocolate Mocha', description: 'Espresso · Chocolate · Milk', price: '$4.00', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=85', alt: 'Mocha coffee', badge: '' },
+  { name: 'Green Matcha Latte', description: 'Matcha · Fresh Milk · Honey', price: '$3.50', image: 'https://images.unsplash.com/photo-1536013564-480b7e4e8f5a?auto=format&fit=crop&w=700&q=85', alt: 'Matcha latte', badge: 'New' },
+  { name: 'Butter Croissant', description: 'French Butter · Flaky Pastry', price: '$2.50', image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85', alt: 'Butter croissant', badge: '' }
+];
+const productGrid = document.querySelector('.product-grid');
+const drinkSelect = document.querySelector('select[name="drink"]');
+additionalMenu.forEach((item) => {
+  const card = document.createElement('article');
+  card.className = 'product-card';
+  card.innerHTML = `<div class="product-image">${item.badge ? `<span class="badge pink">${item.badge}</span>` : ''}<span class="heart">♡</span><img src="${item.image}" alt="${item.alt}" loading="lazy" /></div><div class="product-info"><div><h3>${item.name}</h3><p>${item.description}</p></div><strong>${item.price}</strong></div>`;
+  productGrid.appendChild(card);
+  const option = document.createElement('option');
+  option.textContent = `${item.name} — ${item.price}`;
+  drinkSelect.appendChild(option);
+});
 function closeQrModal() {
   qrModal.classList.remove('show');
   qrModal.setAttribute('aria-hidden', 'true');

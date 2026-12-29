@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean & Bloom — Order Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--brown:#3a2118;--coffee:#7b4a32;--cream:#f8f3ec;--muted:#7d7069;--line:#eadbd1;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:'Kantumruy Pro',sans-serif}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 0}.brand{font-weight:700;letter-spacing:1px}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:50%;background:#f2a98e}.topbar a{color:var(--coffee);font-size:13px}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:30px 0}.eyebrow{margin:0 0 8px;color:var(--coffee);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h1{margin:0;font:700 clamp(32px,5vw,54px)/1.1 'Playfair Display',serif}.hero h1 em{color:#d37f62}.refresh{border:0;border-radius:999px;background:var(--brown);color:#fff;padding:13px 20px;font:600 13px 'Kantumruy Pro';cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.stat,.orders{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #3a21180c}.stat{padding:20px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;margin-top:4px;font:700 28px 'Playfair Display'}.orders{overflow:hidden;margin:20px 0 50px}.orders-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}.orders-head h2{margin:0;font-size:18px}.status{color:var(--muted);font-size:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:15px 20px;border-bottom:1px solid #f0e7e1;font-size:13px}th{color:var(--muted);font-size:11px;font-weight:600;background:#fffaf6}tr:last-child td{border-bottom:0}.order-id{color:#b56950;font-weight:700}.empty{text-align:center;padding:46px 20px;color:var(--muted)}.error{color:#b64d40}.time{color:var(--muted);font-size:12px}@media(max-width:600px){.wrap{width:calc(100% - 24px)}.topbar{padding:18px 0}.hero{display:block;padding:22px 0}.refresh{margin-top:18px;width:100%}.stats{gap:8px}.stat{padding:14px 10px}.stat strong{font-size:22px}.stat small{font-size:10px}.orders-head{padding:16px}.orders-head h2{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar"><div class="brand"><span>☕</span> BEAN & BLOOM / ADMIN</div><a href="/">មើល Website ↗</a></header>
+  <main class="wrap">
+    <section class="hero"><div><p class="eyebrow">Order management</p><h1>កម្មង់របស់ <em>អតិថិជន</em></h1></div><button class="refresh" id="refresh" type="button">Refresh orders ↻</button></section>
+    <section class="stats"><div class="stat"><small>កម្មង់សរុប</small><strong id="total">0</strong></div><div class="stat"><small>ចំនួនកាហ្វេសរុប</small><strong id="items">0</strong></div><div class="stat"><small>កម្មង់ចុងក្រោយ</small><strong id="latest">—</strong></div></section>
+    <section class="orders"><div class="orders-head"><h2>បញ្ជីកម្មង់ថ្មីៗ</h2><span class="status" id="status">កំពុងទាញទិន្នន័យ...</span></div><div class="table-wrap"><table><thead><tr><th>លេខកម្មង់</th><th>ឈ្មោះអតិថិជន</th><th>ទូរស័ព្ទ</th><th>មុខម្ហូប</th><th>ចំនួន</th><th>ពេលវេលា</th></tr></thead><tbody id="orders"><tr><td colspan="6" class="empty">កំពុងទាញទិន្នន័យ...</td></tr></tbody></table></div></section>
+  </main>
+  <script>
+    const orders = document.querySelector('#orders');
+    const status = document.querySelector('#status');
+    const fmt = (date) => new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short'}).format(new Date(date));
+    async function loadOrders(){
+      status.textContent='កំពុងទាញទិន្នន័យ...';
+      try{
+        const response=await fetch('/api/orders',{cache:'no-store'});
+        if(!response.ok) throw new Error('Unauthorized');
+        const data=(await response.json()).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+        document.querySelector('#total').textContent=data.length;
+        document.querySelector('#items').textContent=data.reduce((sum,item)=>sum+Number(item.quantity||0),0);
+        document.querySelector('#latest').textContent=data[0] ? fmt(data[0].createdAt) : '—';
+        orders.innerHTML=data.length?data.map(item=>`<tr><td class="order-id">${item.id}</td><td><strong>${item.name}</strong></td><td><a href="tel:${item.phone}">${item.phone}</a></td><td>${item.drink}</td><td>${item.quantity}</td><td class="time">${fmt(item.createdAt)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">មិនទាន់មានកម្មង់នៅឡើយទេ</td></tr>';
+        status.textContent=`បានធ្វើបច្ចុប្បន្នភាព ${new Date().toLocaleTimeString('km-KH')}`;
+      }catch(error){orders.innerHTML='<tr><td colspan="6" class="empty error">មិនអាចទាញកម្មង់បានទេ។ សូម login ម្តងទៀត។</td></tr>';status.textContent='Access denied';}
+    }
+    document.querySelector('#refresh').addEventListener('click',loadOrders);loadOrders();setInterval(loadOrders,30000);
+  </script>
+</body>
+</html>
