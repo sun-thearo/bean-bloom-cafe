@@ -59,6 +59,19 @@
     <section class="order-section" id="order"><div class="container order-grid"><div><p class="eyebrow">ងាយស្រួល និងរហ័ស</p><h2>កុម្ម៉ង់កាហ្វេ<br /><em>ដែលអ្នកចូលចិត្ត</em></h2><p>បំពេញព័ត៌មានខាងក្រោម រួចបើក ABA Mobile របស់អ្នក ដើម្បីទូទាត់ដោយខ្លួនឯង។ យើងនឹងទាក់ទងទៅអ្នកក្នុងពេលឆាប់ៗ។</p><div class="bank-card"><div class="payment-title"><span class="payment-icon">ABA</span><div><b>ទូទាត់តាម ABA Bank</b><small>សូមផ្ទេរប្រាក់ដោយខ្លួនឯងតាម ABA Mobile</small></div></div><div class="bank-instruction">1. បើកកម្មវិធី ABA Mobile<br />2. ជ្រើសរើស Transfer និងបញ្ចូលលេខគណនី<br />3. បន្ទាប់ពីទូទាត់រួច ចុច “បញ្ជូនការកុម្ម៉ង់”</div><div class="account-row"><span>KHR account</span><strong>007 029 309</strong></div><div class="account-row"><span>USD account</span><strong>007 029 308</strong></div></div></div><form class="order-form" id="orderForm"><div class="form-row"><label>ឈ្មោះអ្នក<input required name="name" placeholder="ឈ្មោះរបស់អ្នក" /></label><label>លេខទូរស័ព្ទ<input required name="phone" placeholder="012 345 678" /></label></div><label>ជ្រើសរើសភេសជ្ជៈ<select name="drink"><option>Iced Caramel Latte — $3.50</option><option>Classic Cappuccino — $3.00</option><option>Bloom Cold Brew — $3.75</option></select></label><label>ចំនួន<input required type="number" min="1" value="1" name="quantity" /></label><button class="button dark" type="submit">បញ្ជូនការកុម្ម៉ង់ <span>→</span></button><p class="form-success" aria-live="polite"></p></form></div></section>
   </main>
   <footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">☕</span><span>BEAN <i>&</i> BLOOM</span></a><p>កាហ្វេល្អៗ សម្រាប់ថ្ងៃល្អៗ។</p><div class="socials"><a href="#">ig</a><a href="#">fb</a><a href="#">tk</a></div></div><div class="container copyright">© 2024 Bean & Bloom Cafe. All rights reserved.</div></footer>
+  <div class="qr-modal" id="qrModal" aria-hidden="true">
+    <div class="qr-modal-backdrop" data-close-qr></div>
+    <div class="qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <button class="qr-close" type="button" data-close-qr aria-label="Close">&times;</button>
+      <p class="eyebrow">ABA BANK PAYMENT</p>
+      <h2 id="qrTitle">ស្កេន QR ដើម្បីទូទាត់</h2>
+      <p class="qr-subtitle">សូមស្កេន QR ខាងក្រោមតាម ABA Mobile រួចបញ្ជាក់ការទូទាត់</p>
+      <img class="qr-image" src="aba-khqr.png" alt="ABA KHQR របស់ Bean & Bloom Cafe" />
+      <div class="qr-order-summary" id="qrOrderSummary"></div>
+      <p class="qr-note">បន្ទាប់ពីទូទាត់រួច សូមរក្សាទុក screenshot នៃការទូទាត់ សម្រាប់បញ្ជាក់កម្មង់។</p>
+      <button class="button dark qr-done" type="button" data-close-qr>បិទ</button>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
