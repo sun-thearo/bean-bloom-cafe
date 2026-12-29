@@ -11,11 +11,31 @@
 .stamp{box-shadow:0 8px 18px rgba(58,33,24,.1)}.floating-note{border-radius:999px;padding:10px 16px;box-shadow:0 12px 30px rgba(58,33,24,.12)}
 .marquee{background:linear-gradient(90deg,#2e1912,#4d2b1d,#2e1912);padding:18px 0}.marquee div{font-size:11px;letter-spacing:3px}
 .section{padding:115px 0}.section-heading{margin-bottom:45px}.section-heading h2{font-size:52px}.product-grid{gap:28px}.product-card{padding:9px 9px 20px;border:1px solid rgba(58,33,24,.07);border-radius:14px;box-shadow:0 10px 30px rgba(58,33,24,.04)}.product-image{height:280px;border-radius:10px}.product-image img{transition:transform .45s ease}.product-card:hover .product-image img{transform:scale(1.06)}.badge{border-radius:999px;padding:6px 11px}.heart{box-shadow:0 5px 12px rgba(58,33,24,.12)}.product-info{padding:17px 10px 0}.product-info h3{font-size:16px}
-.story-section{background:linear-gradient(135deg,#f1ded1,#f8ede5);position:relative;overflow:hidden}.story-section:after{content:"✦";position:absolute;right:8%;top:13%;font-size:100px;color:rgba(211,127,98,.12)}.story-image img{border-radius:16px 110px 16px 16px;box-shadow:0 25px 45px rgba(58,33,24,.12)}.established{box-shadow:0 10px 24px rgba(58,33,24,.18)}
+.story-section{background:linear-gradient(135deg,#f1ded1,#f8ede5);position:relative;overflow:hidden}.story-section:after{content:"âœ¦";position:absolute;right:8%;top:13%;font-size:100px;color:rgba(211,127,98,.12)}.story-image img{border-radius:16px 110px 16px 16px;box-shadow:0 25px 45px rgba(58,33,24,.12)}.established{box-shadow:0 10px 24px rgba(58,33,24,.18)}
 .visit-card{border-radius:18px;padding:58px 65px;background:linear-gradient(120deg,#e9b69e,#f4c9b5);box-shadow:0 18px 45px rgba(58,33,24,.1)}.hours{box-shadow:0 12px 24px rgba(58,33,24,.08)}
 .order-section{background:#fffaf5}.order-form,.bank-card{border-radius:14px;box-shadow:0 14px 35px rgba(58,33,24,.06)}.order-form{padding:30px}.order-form input,.order-form select{border-radius:10px;padding:14px}.bank-card{padding:20px}.bank-instruction{border-radius:10px}
 .bank-card{display:none!important}
 footer{background:linear-gradient(135deg,#2e1912,#4d2b1d)}
+.ui-icon{display:block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ui-icon-inline{width:1.05em;height:1.05em;vertical-align:-.18em}
+.brand-mark{width:36px;height:36px;font-size:0;box-shadow:0 8px 18px rgba(211,127,98,.25)}
+.brand-mark .ui-icon{width:19px;height:19px;color:var(--brown);stroke-width:1.7}
+.menu-toggle{width:44px;height:44px;display:none;place-items:center;border-radius:50%;font-size:0}
+.menu-toggle .ui-icon{width:22px;height:22px}
+.nav-cta span,.button span,.text-link span{display:inline-flex;align-items:center;margin-left:10px}
+.nav-cta .ui-icon,.button .ui-icon,.text-link .ui-icon{width:16px;height:16px;stroke-width:2}
+.hero-meta strong span{display:inline-flex;vertical-align:-.1em;margin-left:5px}
+.hero-meta strong span .ui-icon{width:15px;height:15px;fill:#e59b4a;stroke:#e59b4a}
+.stamp span{font-size:0;bottom:-6px}
+.stamp span .ui-icon{width:17px;height:17px;fill:var(--pink);stroke:var(--brown)}
+.floating-note>span .ui-icon{width:17px;height:17px}
+.heart{border:0;cursor:pointer;font-size:0;transition:transform .2s ease,background .2s ease;color:var(--brown)}
+.heart .ui-icon{width:16px;height:16px}
+.heart:hover,.heart:focus-visible{background:var(--pink);transform:scale(1.08)}
+.map-pin .ui-icon{width:25px;height:25px}
+.hours span a{display:inline-flex;align-items:center;gap:4px}
+.hours span a .ui-icon{width:13px;height:13px}
+.socials a .ui-icon{width:14px;height:14px;stroke-width:1.7}
 @media(max-width:800px){.site-header{position:sticky}.hero{min-height:auto;padding:35px 0 70px}.hero h1{font-size:54px}.hero-text{font-size:14px}.hero-visual{margin-bottom:20px}.section{padding:78px 0}.section-heading h2,h2{font-size:40px}.product-image{height:280px}.story-section:after{font-size:70px;right:4%}.visit-card{padding:38px 25px;border-radius:14px}.order-form{padding:22px}.nav-cta{padding:11px 16px}}
 @media(max-width:600px){
   body{overflow-x:hidden}.container{width:calc(100% - 28px)}.nav{height:68px}.brand{font-size:12px;letter-spacing:1px}.brand-mark{width:29px;height:29px;font-size:14px}.menu-toggle{font-size:23px}
@@ -46,3 +66,4 @@ button,.button,a,.heart{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px){.qr-modal{padding:12px;align-items:end}.qr-modal-card{width:100%;max-height:92vh;border-radius:22px;padding:25px 18px 18px}.qr-image{width:min(74vw,270px);margin:12px auto}.qr-subtitle,.qr-note{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .qr-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}.qr-modal.show{opacity:1;visibility:visible}.qr-modal-backdrop{position:absolute;inset:0;background:rgba(24,18,14,.72);backdrop-filter:blur(5px)}.qr-modal-card{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow-y:auto;background:#fffaf4;border:1px solid rgba(117,72,42,.18);border-radius:24px;padding:28px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.28);transform:translateY(18px) scale(.97);transition:transform .25s ease}.qr-modal.show .qr-modal-card{transform:translateY(0) scale(1)}.qr-close{position:absolute;top:12px;right:15px;border:0;background:transparent;color:#765139;font-size:30px;line-height:1;cursor:pointer}.qr-modal-card h2{margin:4px 0 8px;color:#33251d}.qr-subtitle,.qr-note{color:#806d5e;font-size:.92rem;line-height:1.6}.qr-image{display:block;width:min(100%,300px);aspect-ratio:1;object-fit:contain;margin:16px auto;border-radius:14px;background:#fff;padding:8px;box-shadow:0 8px 28px rgba(70,42,24,.12)}.qr-order-summary{display:grid;gap:3px;padding:12px 14px;margin:12px 0;border-radius:12px;background:#f2e8dd;color:#4d382a;font-size:.9rem}.qr-order-summary strong{color:#9e573e}.qr-done{margin-top:6px;width:100%;justify-content:center}
+
