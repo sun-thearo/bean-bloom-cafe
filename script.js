@@ -88,11 +88,21 @@ setHTML('.order-form .button', `Submit order <span>${icons.arrow}</span>`);
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav-links');
 const qrModal = document.querySelector('#qrModal');
+const qrOrderSummary = document.querySelector('#qrOrderSummary');
+const priceByDrink = new Map([
+  ['Iced Caramel Latte', 3.5],
+  ['Classic Cappuccino', 3],
+  ['Bloom Cold Brew', 3.75],
+  ['Chocolate Mocha', 4],
+  ['Green Matcha Latte', 3.5],
+  ['Butter Croissant', 2.5]
+]);
 const additionalMenu = [
   { name: 'Chocolate Mocha', description: 'Espresso Â· Chocolate Â· Milk', price: '$4.00', image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=85', alt: 'Mocha coffee', badge: '' },
   { name: 'Green Matcha Latte', description: 'Matcha Â· Fresh Milk Â· Honey', price: '$3.50', image: 'https://images.unsplash.com/photo-1536013564-480b7e4e8f5a?auto=format&fit=crop&w=700&q=85', alt: 'Matcha latte', badge: 'New' },
   { name: 'Butter Croissant', description: 'French Butter Â· Flaky Pastry', price: '$2.50', image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=85', alt: 'Butter croissant', badge: '' }
 ];
+additionalMenu[1].image = 'matcha-latte.png';
 const productGrid = document.querySelector('.product-grid');
 const drinkSelect = document.querySelector('select[name="drink"]');
 additionalMenu.forEach((item) => {
@@ -117,6 +127,11 @@ document.querySelector('#orderForm').addEventListener('submit', (event) => {
   const form = event.currentTarget;
   const success = form.querySelector('.form-success');
   const submitButton = form.querySelector('button[type="submit"]');
+  const selectedDrink = form.elements.drink.value;
+  const drink = [...priceByDrink.keys()].find(name => selectedDrink.startsWith(name)) || selectedDrink;
+  const quantity = Number(form.elements.quantity.value);
+  const unitPrice = priceByDrink.get(drink) || 0;
+  const total = unitPrice * quantity;
   submitButton.disabled = true;
   submitButton.textContent = 'áž€áŸ†áž–áž»áž„áž”áž‰áŸ’áž‡áž¼áž“...';
 
@@ -129,6 +144,7 @@ document.querySelector('#orderForm').addEventListener('submit', (event) => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'áž˜áž·áž“áž¢áž¶áž…áž”áž‰áŸ’áž‡áž¼áž“áž”áž¶áž“');
       success.textContent = `âœ“ Order #${data.order.id} áž”áž¶áž“áž‘áž‘áž½áž›áž áž¾áž™! áž™áž¾áž„áž“áž¹áž„áž‘áž¶áž€áŸ‹áž‘áž„áž¢áŸ’áž“áž€áž†áž¶áž”áŸ‹áŸ—áŸ”`;
+      qrOrderSummary.innerHTML = `<span>${drink} Ã— ${quantity}</span><strong>Amount to pay: $${total.toFixed(2)}</strong>`;
       form.reset();
       qrModal.classList.add('show');
       qrModal.setAttribute('aria-hidden', 'false');
