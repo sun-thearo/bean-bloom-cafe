@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bean & Bloom — Order Dashboard</title>
+  <title>Bean & Bloom â€” Order Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -13,30 +13,31 @@
   </style>
 </head>
 <body>
-  <header class="wrap topbar"><div class="brand"><span>☕</span> BEAN & BLOOM / ADMIN</div><a href="/">មើល Website ↗</a></header>
+  <header class="wrap topbar"><div class="brand"><span>â˜•</span> BEAN & BLOOM / ADMIN</div><a href="/">áž˜áž¾áž› Website â†—</a></header>
   <main class="wrap">
-    <section class="hero"><div><p class="eyebrow">Order management</p><h1>កម្មង់របស់ <em>អតិថិជន</em></h1></div><button class="refresh" id="refresh" type="button">Refresh orders ↻</button></section>
-    <section class="stats"><div class="stat"><small>កម្មង់សរុប</small><strong id="total">0</strong></div><div class="stat"><small>ចំនួនកាហ្វេសរុប</small><strong id="items">0</strong></div><div class="stat"><small>កម្មង់ចុងក្រោយ</small><strong id="latest">—</strong></div></section>
-    <section class="orders"><div class="orders-head"><h2>បញ្ជីកម្មង់ថ្មីៗ</h2><span class="status" id="status">កំពុងទាញទិន្នន័យ...</span></div><div class="table-wrap"><table><thead><tr><th>លេខកម្មង់</th><th>ឈ្មោះអតិថិជន</th><th>ទូរស័ព្ទ</th><th>មុខម្ហូប</th><th>ចំនួន</th><th>ពេលវេលា</th></tr></thead><tbody id="orders"><tr><td colspan="6" class="empty">កំពុងទាញទិន្នន័យ...</td></tr></tbody></table></div></section>
+    <section class="hero"><div><p class="eyebrow">Order management</p><h1>áž€áž˜áŸ’áž˜áž„áŸ‹ážšáž”ážŸáŸ‹ <em>áž¢ážáž·ážáž·áž‡áž“</em></h1></div><button class="refresh" id="refresh" type="button">Refresh orders â†»</button></section>
+    <section class="stats"><div class="stat"><small>áž€áž˜áŸ’áž˜áž„áŸ‹ážŸážšáž»áž”</small><strong id="total">0</strong></div><div class="stat"><small>áž…áŸ†áž“áž½áž“áž€áž¶áž áŸ’ážœáŸážŸážšáž»áž”</small><strong id="items">0</strong></div><div class="stat"><small>áž€áž˜áŸ’áž˜áž„áŸ‹áž…áž»áž„áž€áŸ’ážšáŸ„áž™</small><strong id="latest">â€”</strong></div></section>
+    <section class="orders"><div class="orders-head"><h2>áž”áž‰áŸ’áž‡áž¸áž€áž˜áŸ’áž˜áž„áŸ‹ážáŸ’áž˜áž¸áŸ—</h2><span class="status" id="status">áž€áŸ†áž–áž»áž„áž‘áž¶áž‰áž‘áž·áž“áŸ’áž“áž“áŸáž™...</span></div><div class="table-wrap"><table><thead><tr><th>áž›áŸážáž€áž˜áŸ’áž˜áž„áŸ‹</th><th>ážˆáŸ’áž˜áŸ„áŸ‡áž¢ážáž·ážáž·áž‡áž“</th><th>áž‘áž¼ážšážŸáŸáž–áŸ’áž‘</th><th>áž˜áž»ážáž˜áŸ’áž áž¼áž”</th><th>áž…áŸ†áž“áž½áž“</th><th>áž–áŸáž›ážœáŸáž›áž¶</th></tr></thead><tbody id="orders"><tr><td colspan="6" class="empty">áž€áŸ†áž–áž»áž„áž‘áž¶áž‰áž‘áž·áž“áŸ’áž“áž“áŸáž™...</td></tr></tbody></table></div></section>
   </main>
   <script>
     const orders = document.querySelector('#orders');
     const status = document.querySelector('#status');
     const fmt = (date) => new Intl.DateTimeFormat('km-KH',{dateStyle:'medium',timeStyle:'short'}).format(new Date(date));
     async function loadOrders(){
-      status.textContent='កំពុងទាញទិន្នន័យ...';
+      status.textContent='áž€áŸ†áž–áž»áž„áž‘áž¶áž‰áž‘áž·áž“áŸ’áž“áž“áŸáž™...';
       try{
-        const response=await fetch(new URL('/api/orders?token=__ADMIN_TOKEN__',window.location.origin),{cache:'no-store'});
+        const response=await fetch(new URL('/api/orders',window.location.origin),{cache:'no-store'});
         if(!response.ok) throw new Error('Unauthorized');
         const data=(await response.json()).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
         document.querySelector('#total').textContent=data.length;
         document.querySelector('#items').textContent=data.reduce((sum,item)=>sum+Number(item.quantity||0),0);
-        document.querySelector('#latest').textContent=data[0] ? fmt(data[0].createdAt) : '—';
-        orders.innerHTML=data.length?data.map(item=>`<tr><td class="order-id">${item.id}</td><td><strong>${item.name}</strong></td><td><a href="tel:${item.phone}">${item.phone}</a></td><td>${item.drink}</td><td>${item.quantity}</td><td class="time">${fmt(item.createdAt)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">មិនទាន់មានកម្មង់នៅឡើយទេ</td></tr>';
-        status.textContent=`បានធ្វើបច្ចុប្បន្នភាព ${new Date().toLocaleTimeString('km-KH')}`;
-      }catch(error){orders.innerHTML='<tr><td colspan="6" class="empty error">មិនអាចទាញកម្មង់បានទេ។ សូម login ម្តងទៀត។</td></tr>';status.textContent='Access denied';}
+        document.querySelector('#latest').textContent=data[0] ? fmt(data[0].createdAt) : 'â€”';
+        orders.innerHTML=data.length?data.map(item=>`<tr><td class="order-id">${item.id}</td><td><strong>${item.name}</strong></td><td><a href="tel:${item.phone}">${item.phone}</a></td><td>${item.drink}</td><td>${item.quantity}</td><td class="time">${fmt(item.createdAt)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">áž˜áž·áž“áž‘áž¶áž“áŸ‹áž˜áž¶áž“áž€áž˜áŸ’áž˜áž„áŸ‹áž“áŸ…áž¡áž¾áž™áž‘áŸ</td></tr>';
+        status.textContent=`áž”áž¶áž“áž’áŸ’ážœáž¾áž”áž…áŸ’áž…áž»áž”áŸ’áž”áž“áŸ’áž“áž—áž¶áž– ${new Date().toLocaleTimeString('km-KH')}`;
+      }catch(error){orders.innerHTML='<tr><td colspan="6" class="empty error">áž˜áž·áž“áž¢áž¶áž…áž‘áž¶áž‰áž€áž˜áŸ’áž˜áž„áŸ‹áž”áž¶áž“áž‘áŸáŸ” ážŸáž¼áž˜ login áž˜áŸ’ážáž„áž‘áŸ€ážáŸ”</td></tr>';status.textContent='Access denied';}
     }
     document.querySelector('#refresh').addEventListener('click',loadOrders);loadOrders();setInterval(loadOrders,30000);
   </script>
 </body>
 </html>
+
