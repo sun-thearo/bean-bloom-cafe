@@ -3,7 +3,7 @@ const setText = (selector, value) => { const element = document.querySelector(se
 const setHTML = (selector, value) => { const element = document.querySelector(selector); if (element) element.innerHTML = value; };
 const setLabel = (selector, value) => { const element = document.querySelector(selector); if (element) element.childNodes[0].nodeValue = `${value} `; };
 
-setHTML('.brand span:last-child', 'DECEMBER <i>&</i> CAFE');
+setHTML('.brand span:last-child', 'DECEMBER CAFE');
 setText('.nav-links a:nth-child(1)', 'Home');
 setText('.nav-links a:nth-child(2)', 'Menu');
 setText('.nav-links a:nth-child(3)', 'Our Story');
@@ -16,6 +16,8 @@ setHTML('.hero-actions .primary', 'View menu <span>→</span>');
 setText('.hero-actions .text-link', 'Discover more ↗');
 setText('.hero-meta div:first-child small', 'Customer rating');
 setText('.hero-meta div:last-child small', 'Pure coffee beans');
+setText('.floating-note small', 'Every time you visit');
+document.querySelector('.hero-visual img')?.setAttribute('alt', 'Fresh coffee at December Cafe');
 setText('.marquee div', 'FRESHLY ROASTED  ✦  SLOWLY BREWED  ✦  MADE WITH LOVE  ✦  FRESHLY ROASTED  ✦  SLOWLY BREWED');
 setText('#menu .eyebrow', 'Flavors you will love');
 setHTML('#menu h2', 'Choose your <em>favorite</em><br />coffee');
@@ -41,7 +43,7 @@ setText('.order-form input[name="name"]', '');
 document.querySelector('input[name="name"]')?.setAttribute('placeholder', 'Your name');
 document.querySelector('input[name="phone"]')?.setAttribute('placeholder', '012 345 678');
 setHTML('.order-form .button', 'Submit order <span>→</span>');
-setHTML('.footer-inner .brand span:last-child', 'DECEMBER <i>&</i> CAFE');
+setHTML('.footer-inner .brand span:last-child', 'DECEMBER CAFE');
 setText('.footer-inner p', 'Great coffee for great days.');
 setText('.copyright', '© 2026 December Cafe. All rights reserved.');
 setText('#qrTitle', 'Scan QR to pay');
