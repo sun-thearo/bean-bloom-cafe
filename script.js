@@ -18,6 +18,7 @@ setText('.hero-meta div:first-child small', 'Customer rating');
 setText('.hero-meta div:last-child small', 'Pure coffee beans');
 setText('.floating-note small', 'Every time you visit');
 document.querySelector('.hero-visual img')?.setAttribute('alt', 'Fresh coffee at December Cafe');
+document.querySelector('#story img')?.setAttribute('alt', 'Cozy atmosphere at December Cafe');
 setText('.marquee div', 'FRESHLY ROASTED  ✦  SLOWLY BREWED  ✦  MADE WITH LOVE  ✦  FRESHLY ROASTED  ✦  SLOWLY BREWED');
 setText('#menu .eyebrow', 'Flavors you will love');
 setHTML('#menu h2', 'Choose your <em>favorite</em><br />coffee');
