@@ -32,7 +32,7 @@ setHTML('#visit h2', 'Start your day<br /><em>with December Cafe</em>');
 setText('#visit .visit-text', 'Open daily 7:00AM — 8:00PM\n#24 Street 310, Phnom Penh');
 setHTML('#visit .button', 'Order online <span>→</span>');
 setText('#visit .hours strong', 'Come taste\nour new flavors!');
-setText('#visit .hours span', 'View map ↗');
+setHTML('#visit .hours span', '<a href="https://maps.app.goo.gl/Q2bvUPmmdZn1E6Sx5?g_st=it" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>');
 setText('#order .eyebrow', 'Easy and fast');
 setHTML('#order h2', 'Order the coffee<br /><em>you love</em>');
 setText('.order-grid>div>p:not(.eyebrow)', 'Fill in your details below. After you submit your order, the ABA QR will appear for payment. We will contact you shortly.');
