@@ -14,6 +14,7 @@
 .story-section{background:linear-gradient(135deg,#f1ded1,#f8ede5);position:relative;overflow:hidden}.story-section:after{content:"✦";position:absolute;right:8%;top:13%;font-size:100px;color:rgba(211,127,98,.12)}.story-image img{border-radius:16px 110px 16px 16px;box-shadow:0 25px 45px rgba(58,33,24,.12)}.established{box-shadow:0 10px 24px rgba(58,33,24,.18)}
 .visit-card{border-radius:18px;padding:58px 65px;background:linear-gradient(120deg,#e9b69e,#f4c9b5);box-shadow:0 18px 45px rgba(58,33,24,.1)}.hours{box-shadow:0 12px 24px rgba(58,33,24,.08)}
 .order-section{background:#fffaf5}.order-form,.bank-card{border-radius:14px;box-shadow:0 14px 35px rgba(58,33,24,.06)}.order-form{padding:30px}.order-form input,.order-form select{border-radius:10px;padding:14px}.bank-card{padding:20px}.bank-instruction{border-radius:10px}
+.bank-card{display:none!important}
 footer{background:linear-gradient(135deg,#2e1912,#4d2b1d)}
 @media(max-width:800px){.site-header{position:sticky}.hero{min-height:auto;padding:35px 0 70px}.hero h1{font-size:54px}.hero-text{font-size:14px}.hero-visual{margin-bottom:20px}.section{padding:78px 0}.section-heading h2,h2{font-size:40px}.product-image{height:280px}.story-section:after{font-size:70px;right:4%}.visit-card{padding:38px 25px;border-radius:14px}.order-form{padding:22px}.nav-cta{padding:11px 16px}}
 @media(max-width:600px){
