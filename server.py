@@ -7,7 +7,7 @@ import base64
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 
 ROOT = Path(__file__).parent.resolve()
@@ -38,7 +38,8 @@ def is_admin_request(handler: SimpleHTTPRequestHandler) -> bool:
     if not ADMIN_PASSWORD:
         return False
     cookies = handler.headers.get("Cookie", "")
-    if any(item.strip() == f"admin_session={token}" for item in cookies.split(";") for token in ADMIN_SESSIONS):
+    query_token = parse_qs(urlsplit(handler.path).query).get("token", [""])[0]
+    if query_token in ADMIN_SESSIONS or any(item.strip() == f"admin_session={token}" for item in cookies.split(";") for token in ADMIN_SESSIONS):
         return True
     header = handler.headers.get("Authorization", "")
     if not header.startswith("Basic "):
@@ -73,6 +74,7 @@ class CafeHandler(SimpleHTTPRequestHandler):
             content = (ROOT / "admin.html").read_bytes()
             token = secrets.token_urlsafe(32)
             ADMIN_SESSIONS.add(token)
+            content = content.replace(b"__ADMIN_TOKEN__", token.encode("ascii"))
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(content)))
