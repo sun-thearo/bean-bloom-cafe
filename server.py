@@ -15,6 +15,7 @@ ORDERS_FILE = ROOT / "orders.json"
 PORT = int(os.environ.get("PORT", "3000"))
 ADMIN_USER = os.environ.get("ADMIN_USER", "admin")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+ADMIN_SESSIONS: set[str] = set()
 
 
 def read_orders() -> list[dict]:
@@ -36,6 +37,9 @@ def send_json(handler: SimpleHTTPRequestHandler, status: int, payload: object) -
 def is_admin_request(handler: SimpleHTTPRequestHandler) -> bool:
     if not ADMIN_PASSWORD:
         return False
+    cookies = handler.headers.get("Cookie", "")
+    if any(item.strip() == f"admin_session={token}" for item in cookies.split(";") for token in ADMIN_SESSIONS):
+        return True
     header = handler.headers.get("Authorization", "")
     if not header.startswith("Basic "):
         return False
@@ -63,7 +67,18 @@ class CafeHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         route = urlsplit(self.path).path
-        if route == "/admin.html" and not require_admin(self):
+        if route == "/admin.html":
+            if not require_admin(self):
+                return
+            content = (ROOT / "admin.html").read_bytes()
+            token = secrets.token_urlsafe(32)
+            ADMIN_SESSIONS.add(token)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(content)))
+            self.send_header("Set-Cookie", f"admin_session={token}; Path=/; HttpOnly; SameSite=Strict; Secure")
+            self.end_headers()
+            self.wfile.write(content)
             return
         if route == "/api/orders":
             if not require_admin(self):
